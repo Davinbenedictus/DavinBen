@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking perawatan | Seruni Beauty Salon</title>
+  <meta name="description" content="Form booking perawatan salon: isi data pelanggan, pilih perawatan, stylist, tanggal, dan jam.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#konten" class="lompat-konten">Lewati ke konten</a>
+
+  <header class="kepala">
+    <div class="wadah kepala__isi">
+      <a href="index.html" class="merek" aria-label="Seruni Beauty Salon, ke beranda">
+        <svg class="merek__ikon" viewBox="0 0 40 40" aria-hidden="true">
+          <g fill="currentColor" opacity=".45">
+            <ellipse cx="20" cy="9.5" rx="3.4" ry="8" transform="rotate(22.5 20 20)"/>
+            <ellipse cx="20" cy="9.5" rx="3.4" ry="8" transform="rotate(67.5 20 20)"/>
+            <ellipse cx="20" cy="9.5" rx="3.4" ry="8" transform="rotate(112.5 20 20)"/>
+            <ellipse cx="20" cy="9.5" rx="3.4" ry="8" transform="rotate(157.5 20 20)"/>
+            <ellipse cx="20" cy="9.5" rx="3.4" ry="8" transform="rotate(202.5 20 20)"/>
+            <ellipse cx="20" cy="9.5" rx="3.4" ry="8" transform="rotate(247.5 20 20)"/>
+            <ellipse cx="20" cy="9.5" rx="3.4" ry="8" transform="rotate(292.5 20 20)"/>
+            <ellipse cx="20" cy="9.5" rx="3.4" ry="8" transform="rotate(337.5 20 20)"/>
+          </g>
+          <g fill="currentColor">
+            <ellipse cx="20" cy="10.5" rx="3.2" ry="7.5"/>
+            <ellipse cx="20" cy="10.5" rx="3.2" ry="7.5" transform="rotate(45 20 20)"/>
+            <ellipse cx="20" cy="10.5" rx="3.2" ry="7.5" transform="rotate(90 20 20)"/>
+            <ellipse cx="20" cy="10.5" rx="3.2" ry="7.5" transform="rotate(135 20 20)"/>
+            <ellipse cx="20" cy="10.5" rx="3.2" ry="7.5" transform="rotate(180 20 20)"/>
+            <ellipse cx="20" cy="10.5" rx="3.2" ry="7.5" transform="rotate(225 20 20)"/>
+            <ellipse cx="20" cy="10.5" rx="3.2" ry="7.5" transform="rotate(270 20 20)"/>
+            <ellipse cx="20" cy="10.5" rx="3.2" ry="7.5" transform="rotate(315 20 20)"/>
+          </g>
+          <circle cx="20" cy="20" r="4.6" fill="#fbe4ea"/>
+        </svg>
+        <span class="merek__nama">Seruni</span>
+        <span class="merek__sub">Beauty<br>Salon</span>
+      </a>
+
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-utama" aria-label="Menu">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+
+      <nav class="nav-utama" id="nav-utama" aria-label="Navigasi utama">
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="layanan.html">Perawatan</a></li>
+          <li><a href="data-booking.html">Data booking</a></li>
+          <li><a href="booking.html" class="tombol tombol--utama tombol--kecil" aria-current="page">Booking</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="konten">
+    <section class="kepala-halaman">
+      <div class="wadah">
+        <h1>Booking perawatan</h1>
+        <p>Isi data diri, pilih perawatan, lalu tentukan stylist dan jam. Kolom tanpa tanda "opsional" wajib diisi.</p>
+      </div>
+    </section>
+
+    <div class="wadah">
+      <form id="form-booking" novalidate>
+        <div class="booking-grid">
+          <div>
+            <!-- Langkah 1: data pelanggan -->
+            <fieldset class="langkah-form" data-langkah="1">
+              <legend><span class="nomor-langkah" aria-hidden="true">1</span>Data pelanggan</legend>
+
+              <div class="kolom" data-kolom="nama">
+                <label for="nama">Nama lengkap</label>
+                <input type="text" id="nama" name="nama" autocomplete="name" maxlength="50" aria-describedby="error-nama">
+                <p class="pesan-error" id="error-nama"></p>
+              </div>
+
+              <div class="dua-input">
+                <div class="kolom" data-kolom="hp">
+                  <label for="hp">Nomor WhatsApp</label>
+                  <input type="tel" id="hp" name="hp" inputmode="tel" autocomplete="tel" placeholder="08xx xxxx xxxx" maxlength="17" aria-describedby="petunjuk-hp error-hp">
+                  <p class="petunjuk" id="petunjuk-hp">Untuk konfirmasi jadwal lewat WhatsApp.</p>
+                  <p class="pesan-error" id="error-hp"></p>
+                </div>
+
+                <div class="kolom" data-kolom="email">
+                  <label for="email">Email <span class="opsional">(opsional)</span></label>
+                  <input type="email" id="email" name="email" autocomplete="email" maxlength="60" aria-describedby="error-email">
+                  <p class="pesan-error" id="error-email"></p>
+                </div>
+              </div>
+
+              <div class="kolom" data-kolom="catatan">
+                <label for="catatan">Catatan untuk stylist <span class="opsional">(opsional)</span>
+                  <span class="penghitung" id="penghitung-catatan">0/200</span>
+                </label>
+                <textarea id="catatan" name="catatan" maxlength="200" placeholder="Contoh: rambut sebahu, kulit mudah iritasi"></textarea>
+              </div>
+            </fieldset>
+
+            <!-- Langkah 2: pilih perawatan -->
+            <fieldset class="langkah-form" data-langkah="2">
+              <legend><span class="nomor-langkah" aria-hidden="true">2</span>Pilih perawatan</legend>
+              <div class="kolom" data-kolom="layanan">
+                <div id="daftar-layanan-cek"></div>
+                <p class="pesan-error" id="error-layanan"></p>
+              </div>
+            </fieldset>
+
+            <!-- Langkah 3: pilih stylist -->
+            <fieldset class="langkah-form" data-langkah="3">
+              <legend><span class="nomor-langkah" aria-hidden="true">3</span>Pilih stylist</legend>
+              <div class="kolom" data-kolom="stylist">
+                <div class="pilihan-stylist" id="pilihan-stylist"></div>
+                <p class="pesan-error" id="error-stylist"></p>
+              </div>
+            </fieldset>
+
+            <!-- Langkah 4: tanggal & jam -->
+            <fieldset class="langkah-form" data-langkah="4">
+              <legend><span class="nomor-langkah" aria-hidden="true">4</span>Tanggal dan jam</legend>
+              <div class="kolom" data-kolom="tanggal" style="max-width: 18rem;">
+                <label for="tanggal">Tanggal datang</label>
+                <input type="date" id="tanggal" name="tanggal" aria-describedby="error-tanggal">
+                <p class="pesan-error" id="error-tanggal"></p>
+              </div>
+              <div class="chip-tanggal" id="chip-tanggal" role="group" aria-label="Pilih tanggal cepat"></div>
+
+              <div class="kolom" data-kolom="jam">
+                <span class="label" id="label-jam">Jam mulai</span>
+                <div id="grid-slot" role="group" aria-labelledby="label-jam"></div>
+                <input type="hidden" id="jam" name="jam">
+                <p class="pesan-error" id="error-jam"></p>
+              </div>
+            </fieldset>
+          </div>
+
+          <!-- Ringkasan / nota -->
+          <aside class="nota" aria-labelledby="judul-nota">
+            <h2 id="judul-nota">Ringkasan booking</h2>
+            <div class="progres">
+              <div class="progres__bar" aria-hidden="true"><span id="progres-isi"></span></div>
+              <p id="progres-teks" aria-live="polite">0 dari 4 langkah lengkap</p>
+            </div>
+            <ul class="nota__daftar" id="nota-daftar"></ul>
+            <dl class="nota__info">
+              <div><dt>Pelanggan</dt><dd id="nota-nama">-</dd></div>
+              <div><dt>Stylist</dt><dd id="nota-stylist">-</dd></div>
+              <div><dt>Tanggal</dt><dd id="nota-tanggal">-</dd></div>
+              <div><dt>Jam</dt><dd id="nota-jam">-</dd></div>
+              <div><dt>Durasi</dt><dd id="nota-durasi">-</dd></div>
+            </dl>
+            <div class="nota__total">
+              <span>Total</span>
+              <strong id="nota-total">Rp 0</strong>
+            </div>
+            <button type="submit" class="tombol tombol--utama">Simpan booking</button>
+            <button type="button" class="tombol tombol--teks" id="tombol-kosongkan">Kosongkan form</button>
+          </aside>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="kaki">
+    <div class="wadah kaki__isi">
+      <div>
+        <span class="merek__nama">Seruni</span>
+        <p>Beauty Salon, Serang, Banten</p>
+      </div>
+      <div>
+        <p>&copy; <span class="tahun-ini">2026</span> Seruni Beauty Salon</p>
+        <p>Proyek UAS Pemrograman Web 1, Muhamad Ibnu Wijaya, Universitas Pamulang Kampus Serang</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/booking.js"></script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data booking | Seruni Beauty Salon</title>
+  <meta name="description" content="Kelola data booking dan data pelanggan Seruni Beauty Salon.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#konten" class="lompat-konten">Lewati ke konten</a>
+
+  <header class="kepala">
+    <div class="wadah kepala__isi">
+      <a href="index.html" class="merek" aria-label="Seruni Beauty Salon, ke beranda">
+        <svg class="merek__ikon" viewBox="0 0 40 40" aria-hidden="true">
+          <g fill="currentColor" opacity=".45">
+            <ellipse cx="20" cy="9.5" rx="3.4" ry="8" transform="rotate(22.5 20 20)"/>
+            <ellipse cx="20" cy="9.5" rx="3.4" ry="8" transform="rotate(67.5 20 20)"/>
+            <ellipse cx="20" cy="9.5" rx="3.4" ry="8" transform="rotate(112.5 20 20)"/>
+            <ellipse cx="20" cy="9.5" rx="3.4" ry="8" transform="rotate(157.5 20 20)"/>
+            <ellipse cx="20" cy="9.5" rx="3.4" ry="8" transform="rotate(202.5 20 20)"/>
+            <ellipse cx="20" cy="9.5" rx="3.4" ry="8" transform="rotate(247.5 20 20)"/>
+            <ellipse cx="20" cy="9.5" rx="3.4" ry="8" transform="rotate(292.5 20 20)"/>
+            <ellipse cx="20" cy="9.5" rx="3.4" ry="8" transform="rotate(337.5 20 20)"/>
+          </g>
+          <g fill="currentColor">
+            <ellipse cx="20" cy="10.5" rx="3.2" ry="7.5"/>
+            <ellipse cx="20" cy="10.5" rx="3.2" ry="7.5" transform="rotate(45 20 20)"/>
+            <ellipse cx="20" cy="10.5" rx="3.2" ry="7.5" transform="rotate(90 20 20)"/>
+            <ellipse cx="20" cy="10.5" rx="3.2" ry="7.5" transform="rotate(135 20 20)"/>
+            <ellipse cx="20" cy="10.5" rx="3.2" ry="7.5" transform="rotate(180 20 20)"/>
+            <ellipse cx="20" cy="10.5" rx="3.2" ry="7.5" transform="rotate(225 20 20)"/>
+            <ellipse cx="20" cy="10.5" rx="3.2" ry="7.5" transform="rotate(270 20 20)"/>
+            <ellipse cx="20" cy="10.5" rx="3.2" ry="7.5" transform="rotate(315 20 20)"/>
+          </g>
+          <circle cx="20" cy="20" r="4.6" fill="#fbe4ea"/>
+        </svg>
+        <span class="merek__nama">Seruni</span>
+        <span class="merek__sub">Beauty<br>Salon</span>
+      </a>
+
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-utama" aria-label="Menu">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+
+      <nav class="nav-utama" id="nav-utama" aria-label="Navigasi utama">
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="layanan.html">Perawatan</a></li>
+          <li><a href="data-booking.html" aria-current="page">Data booking</a></li>
+          <li><a href="booking.html" class="tombol tombol--utama tombol--kecil">Booking</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="konten">
+    <section class="kepala-halaman">
+      <div class="wadah">
+        <h1>Data booking</h1>
+        <p>Pantau jadwal, ubah status pengerjaan, dan lihat rekap pelanggan. Data tersimpan di browser ini (LocalStorage).</p>
+      </div>
+    </section>
+
+    <div class="wadah">
+      <!-- Ringkasan angka -->
+      <dl class="ringkasan" aria-label="Ringkasan">
+        <div><dt>Total booking aktif</dt><dd id="stat-total">0</dd></div>
+        <div><dt>Jadwal hari ini</dt><dd id="stat-hari-ini">0</dd></div>
+        <div><dt>Pendapatan (selesai)</dt><dd id="stat-pendapatan">Rp 0</dd></div>
+        <div><dt>Perawatan terlaris</dt><dd id="stat-terlaris" class="teks-kecil">-</dd></div>
+      </dl>
+
+      <!-- Tab -->
+      <div class="tab-daftar" role="tablist" aria-label="Jenis data">
+        <button type="button" class="tab" role="tab" id="tab-booking" aria-controls="panel-booking" aria-selected="true">
+          Booking <span class="jumlah" id="jumlah-booking">0</span>
+        </button>
+        <button type="button" class="tab" role="tab" id="tab-pelanggan" aria-controls="panel-pelanggan" aria-selected="false" tabindex="-1">
+          Pelanggan <span class="jumlah" id="jumlah-pelanggan">0</span>
+        </button>
+      </div>
+
+      <!-- Panel booking -->
+      <section class="panel" id="panel-booking" role="tabpanel" aria-labelledby="tab-booking">
+        <div class="chip-grup chip-status" id="chip-status" role="group" aria-label="Filter status"></div>
+        <div class="alat-tabel">
+          <label class="input-cari">
+            <span class="visually-hidden">Cari booking</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <input type="search" id="cari-booking" placeholder="Cari kode, nama, atau nomor HP" autocomplete="off">
+          </label>
+          <label>
+            <span class="visually-hidden">Filter waktu</span>
+            <select id="filter-waktu">
+              <option value="semua">Semua tanggal</option>
+              <option value="hari-ini">Hari ini</option>
+              <option value="mendatang">Akan datang</option>
+              <option value="lewat">Sudah lewat</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="kotak-tabel">
+          <table class="tabel">
+            <caption class="visually-hidden">Daftar booking</caption>
+            <thead>
+              <tr>
+                <th scope="col"><button type="button" class="urut" data-kolom="kode">Kode</button></th>
+                <th scope="col"><button type="button" class="urut" data-kolom="nama">Pelanggan</button></th>
+                <th scope="col">Perawatan</th>
+                <th scope="col">Stylist</th>
+                <th scope="col" aria-sort="descending"><button type="button" class="urut" data-kolom="jadwal">Jadwal</button></th>
+                <th scope="col"><button type="button" class="urut" data-kolom="total">Total</button></th>
+                <th scope="col">Status</th>
+                <th scope="col"><span class="visually-hidden">Aksi</span></th>
+              </tr>
+            </thead>
+            <tbody id="isi-booking"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Panel pelanggan -->
+      <section class="panel" id="panel-pelanggan" role="tabpanel" aria-labelledby="tab-pelanggan" hidden>
+        <div class="alat-tabel">
+          <label class="input-cari">
+            <span class="visually-hidden">Cari pelanggan</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <input type="search" id="cari-pelanggan" placeholder="Cari nama atau nomor HP" autocomplete="off">
+          </label>
+        </div>
+
+        <div class="kotak-tabel">
+          <table class="tabel">
+            <caption class="visually-hidden">Rekap data pelanggan</caption>
+            <thead>
+              <tr>
+                <th scope="col">Nama</th>
+                <th scope="col">Nomor WhatsApp</th>
+                <th scope="col">Email</th>
+                <th scope="col">Jumlah booking</th>
+                <th scope="col">Total belanja</th>
+                <th scope="col">Jadwal terakhir</th>
+              </tr>
+            </thead>
+            <tbody id="isi-pelanggan"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="aksi-data">
+        <button type="button" class="tombol tombol--garis tombol--kecil" id="tombol-csv">Unduh CSV</button>
+        <button type="button" class="tombol tombol--garis tombol--kecil" id="tombol-contoh">Isi ulang data contoh</button>
+        <button type="button" class="tombol tombol--bahaya tombol--kecil" id="tombol-hapus-semua">Hapus semua data</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="kaki">
+    <div class="wadah kaki__isi">
+      <div>
+        <span class="merek__nama">Seruni</span>
+        <p>Beauty Salon, Serang, Banten</p>
+      </div>
+      <div>
+        <p>&copy; <span class="tahun-ini">2026</span> Seruni Beauty Salon</p>
+        <p>Proyek UAS Pemrograman Web 1, Muhamad Ibnu Wijaya, Universitas Pamulang Kampus Serang</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/vendor/jquery-3.7.1.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/data-booking.js"></script>
+</body>
+</html>
